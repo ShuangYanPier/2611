@@ -1,0 +1,95 @@
+[2026-04-21 16:12:23] [INFO] ==============================================
+[2026-04-21 16:12:23] [INFO] Starting Local Security Test
+[2026-04-21 16:12:23] [INFO] Test Time: 04/21/2026 16:12:23
+[2026-04-21 16:12:23] [INFO] ==============================================
+[2026-04-21 16:12:23] [INFO] 
+==============================================
+[2026-04-21 16:12:23] [INFO] Executing Test Case SEC-001: System Patch Update Status
+[2026-04-21 16:12:23] [INFO] ==============================================
+[2026-04-21 16:12:23] [INFO] Step 1: Checking installed hotfixes
+[2026-04-21 16:12:24] [INFO] Installed hotfixes: 4
+[2026-04-21 16:12:24] [INFO] Recent hotfixes (90 days): 4
+[2026-04-21 16:12:24] [INFO] Step 2: Checking Windows Update service
+[2026-04-21 16:12:24] [INFO] Windows Update service: Stopped
+[2026-04-21 16:12:24] [INFO] 
+==============================================
+[2026-04-21 16:12:24] [INFO] Executing Test Case SEC-002: Windows Firewall Configuration
+[2026-04-21 16:12:24] [INFO] ==============================================
+[2026-04-21 16:12:24] [INFO] Step 1: Checking Windows Firewall service
+[2026-04-21 16:12:24] [INFO] Firewall service: Running
+[2026-04-21 16:12:24] [INFO] Step 2: Checking firewall profiles
+[2026-04-21 16:12:24] [INFO] Firewall profiles checked
+[2026-04-21 16:12:24] [INFO] 
+==============================================
+[2026-04-21 16:12:24] [INFO] Executing Test Case SEC-003: Open Ports and Services
+[2026-04-21 16:12:24] [INFO] ==============================================
+[2026-04-21 16:12:24] [INFO] Step 1: Scanning listening ports
+[2026-04-21 16:12:24] [INFO] Listening ports: 35
+[2026-04-21 16:12:24] [INFO] Step 2: Checking for high-risk ports
+[2026-04-21 16:12:24] [INFO] 
+==============================================
+[2026-04-21 16:12:24] [INFO] Executing Test Case SEC-004: User Account Security
+[2026-04-21 16:12:24] [INFO] ==============================================
+[2026-04-21 16:12:24] [INFO] Step 1: Listing local user accounts
+[2026-04-21 16:12:25] [INFO] Local users: 5
+[2026-04-21 16:12:25] [INFO] Step 2: Checking disabled/expired accounts
+[2026-04-21 16:12:25] [INFO] Disabled users: 4
+[2026-04-21 16:12:25] [INFO] Step 3: Checking admin group members
+[2026-04-21 16:12:25] [INFO] Admin members: 2
+[2026-04-21 16:12:25] [INFO] 
+==============================================
+[2026-04-21 16:12:25] [INFO] Executing Test Case SEC-005: SMB File Share Security
+[2026-04-21 16:12:25] [INFO] ==============================================
+[2026-04-21 16:12:25] [INFO] Step 1: Checking SMB ports (139, 445)
+[2026-04-21 16:12:25] [INFO] SMB ports listening: 3
+[2026-04-21 16:12:25] [INFO] Step 2: Listing shared folders
+[2026-04-21 16:12:26] [INFO] Shared folders: 4
+[2026-04-21 16:12:26] [INFO] 
+==============================================
+[2026-04-21 16:12:26] [INFO] Executing Test Case SEC-006: Automatic Update Configuration
+[2026-04-21 16:12:26] [INFO] ==============================================
+[2026-04-21 16:12:26] [INFO] Step 1: Checking Windows Update settings
+[2026-04-21 16:12:26] [INFO] Windows Update settings checked
+[2026-04-21 16:12:26] [INFO] 
+==============================================
+[2026-04-21 16:12:26] [INFO] Executing Test Case SEC-007: Network Connection Security
+[2026-04-21 16:12:26] [INFO] ==============================================
+[2026-04-21 16:12:26] [INFO] Step 1: Checking network connection type
+[2026-04-21 16:12:26] [INFO] Network profiles: 
+[2026-04-21 16:12:26] [INFO] Step 2: Checking DNS configuration
+[2026-04-21 16:12:27] [INFO] DNS settings checked
+[2026-04-21 16:12:27] [INFO] 
+==============================================
+[2026-04-21 16:12:27] [INFO] Executing Test Case SEC-008: Browser Security Settings
+[2026-04-21 16:12:27] [INFO] ==============================================
+[2026-04-21 16:12:27] [INFO] Step 1: Checking default browser
+[2026-04-21 16:12:27] [INFO] Browser settings checked
+[2026-04-21 16:12:27] [INFO] 
+==============================================
+[2026-04-21 16:12:27] [INFO] Executing Test Case SEC-009: System Log Audit Configuration
+[2026-04-21 16:12:27] [INFO] ==============================================
+[2026-04-21 16:12:27] [INFO] Step 1: Checking Event Log service
+[2026-04-21 16:12:27] [INFO] Event Log service: Running
+[2026-04-21 16:12:27] [INFO] Step 2: Checking security log
+[2026-04-21 16:12:27] [INFO] Security log enabled: True
+[2026-04-21 16:12:27] [INFO] 
+==============================================
+[2026-04-21 16:12:27] [INFO] Executing Test Case SEC-010: Virtualization-Based Security (VBS)
+[2026-04-21 16:12:27] [INFO] ==============================================
+[2026-04-21 16:12:27] [INFO] Step 1: Checking VBS settings
+[2026-04-21 16:12:27] [INFO] VBS settings checked
+[2026-04-21 16:12:27] [INFO] Step 2: Checking Secure Boot
+[2026-04-21 16:12:27] [INFO] Secure Boot: True
+[2026-04-21 16:12:27] [INFO] 
+==============================================
+[2026-04-21 16:12:27] [INFO] Test Execution Complete
+[2026-04-21 16:12:27] [INFO] ==============================================
+[2026-04-21 16:12:27] [INFO] Test Summary:
+[2026-04-21 16:12:27] [INFO]   Total: 10
+[2026-04-21 16:12:27] [INFO]   Passed: 8
+[2026-04-21 16:12:27] [INFO]   Failed: 0
+[2026-04-21 16:12:27] [INFO]   Warning: 2
+[2026-04-21 16:12:27] [INFO]   Error: 0
+[2026-04-21 16:12:27] [INFO] ==============================================
+[2026-04-21 16:12:27] [INFO] Results saved to: d:\AI\solo_coder\2611\test_results.json
+[2026-04-21 16:12:27] [INFO] Logs saved to: d:\AI\solo_coder\2611\test_execution.log
