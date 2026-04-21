@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Continue"
-$logFile = "d:\AI\solo_coder\2611\test_execution.log"
-$resultFile = "d:\AI\solo_coder\2611\test_results.json"
+$logFile = "d:\AI\solo_coder\2611\2611\test_execution.log"
+$resultFile = "d:\AI\solo_coder\2611\2611\test_results.json"
 
 function Write-Log {
     param([string]$message, [string]$level = "INFO")
@@ -75,8 +75,8 @@ try {
         $passed = $false
     }
     
-    $result1.status = if ($passed) { "Pass" } else { "Warning" }
-    if ($result1.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.warning++ }
+    $result1.status = if ($passed) { "Pass" } else { "Fail" }
+    if ($result1.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.failed++ }
     
 } catch {
     $result1.status = "Error"
@@ -169,8 +169,8 @@ try {
         }
     }
     
-    $result3.status = if ($passed) { "Pass" } else { "Warning" }
-    if ($result3.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.warning++ }
+    $result3.status = if ($passed) { "Pass" } else { "Fail" }
+    if ($result3.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.failed++ }
     
 } catch {
     $result3.status = "Error"
@@ -228,8 +228,8 @@ try {
         $result4.recommendations += "Review admin group membership"
     }
     
-    $result4.status = if ($passed) { "Pass" } else { "Warning" }
-    if ($result4.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.warning++ }
+    $result4.status = if ($passed) { "Pass" } else { "Fail" }
+    if ($result4.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.failed++ }
     
 } catch {
     $result4.status = "Error"
@@ -271,10 +271,11 @@ try {
         $result5.findings += "SMB ports are open (139/445)"
         $result5.risk_level = "Medium"
         $result5.recommendations += "Review SMB share security"
+        $passed = $false
     }
     
-    $result5.status = if ($passed) { "Pass" } else { "Warning" }
-    if ($result5.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.warning++ }
+    $result5.status = if ($passed) { "Pass" } else { "Fail" }
+    if ($result5.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.failed++ }
     
 } catch {
     $result5.status = "Error"
@@ -315,8 +316,8 @@ try {
     $result6.details += "Windows Update settings checked"
     Write-Log "Windows Update settings checked" "INFO"
     
-    $result6.status = if ($passed) { "Pass" } else { "Warning" }
-    if ($result6.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.warning++ }
+    $result6.status = if ($passed) { "Pass" } else { "Fail" }
+    if ($result6.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.failed++ }
     
 } catch {
     $result6.status = "Error"
@@ -434,8 +435,8 @@ try {
         $passed = $false
     }
     
-    $result9.status = if ($passed) { "Pass" } else { "Warning" }
-    if ($result9.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.warning++ }
+    $result9.status = if ($passed) { "Pass" } else { "Fail" }
+    if ($result9.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.failed++ }
     
 } catch {
     $result9.status = "Error"
@@ -467,6 +468,8 @@ try {
     $result10.details += "VBS settings checked"
     Write-Log "VBS settings checked" "INFO"
     
+    $passed = $true
+    
     Write-Log "Step 2: Checking Secure Boot" "INFO"
     try {
         $secureBoot = Confirm-SecureBootUEFI -ErrorAction SilentlyContinue
@@ -477,14 +480,15 @@ try {
             $result10.findings += "Secure Boot is not enabled"
             $result10.risk_level = "Medium"
             $result10.recommendations += "Enable Secure Boot in BIOS/UEFI"
+            $passed = $false
         }
     } catch {
         $result10.details += "Secure Boot check requires admin privileges"
         Write-Log "Secure Boot check requires admin privileges" "INFO"
     }
     
-    $result10.status = "Pass"
-    $testResults.summary.passed++
+    $result10.status = if ($passed) { "Pass" } else { "Fail" }
+    if ($result10.status -eq "Pass") { $testResults.summary.passed++ } else { $testResults.summary.failed++ }
     
 } catch {
     $result10.status = "Error"
