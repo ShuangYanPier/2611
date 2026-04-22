@@ -11,7 +11,7 @@
                            "findings":  [
                                             "Windows Update service is not running"
                                         ],
-                           "status":  "Warning",
+                           "status":  "Fail",
                            "details":  [
                                            "Installed hotfixes count: 4",
                                            "Hotfixes installed in last 90 days: 4",
@@ -52,7 +52,7 @@
                                             "High-risk port 135 is listening",
                                             "High-risk port 445 is listening"
                                         ],
-                           "status":  "Warning",
+                           "status":  "Fail",
                            "details":  [
                                            "Listening ports found: 35"
                                        ]
@@ -84,7 +84,7 @@
                            "findings":  [
                                             "SMB ports are open (139/445)"
                                         ],
-                           "status":  "Pass",
+                           "status":  "Fail",
                            "details":  [
                                            "SMB ports listening: 3",
                                            "Shared folders: 4"
@@ -170,13 +170,13 @@
                                        ]
                        }
                    ],
-    "test_date":  "2026-04-21 16:12:23",
+    "test_date":  "2026-04-21 20:16:35",
     "summary":  {
                     "total":  10,
-                    "passed":  8,
+                    "passed":  7,
                     "error":  0,
-                    "warning":  2,
-                    "failed":  0
+                    "warning":  0,
+                    "failed":  3
                 },
     "target_system":  "Windows 11 Home Chinese Edition",
     "target_hostname":  "LAPTOP-GMHSGOAG"
