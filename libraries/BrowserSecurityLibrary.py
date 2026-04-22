@@ -73,8 +73,12 @@ class BrowserSecurityLibrary:
             case_info['details'].append('浏览器设置已检查')
             case_info['details'].append('注意: 建议手动检查Chrome/Edge/Firefox的安全设置')
             
-            case_info['status'] = 'Pass'
-            self.summary['passed'] += 1
+            passed = True
+            case_info['status'] = 'Pass' if passed else 'Fail'
+            if passed:
+                self.summary['passed'] += 1
+            else:
+                self.summary['failed'] += 1
             
         except Exception as e:
             case_info['status'] = 'Error'
@@ -82,6 +86,10 @@ class BrowserSecurityLibrary:
             self.summary['error'] += 1
         
         self.test_results.append(case_info)
+        
+        if case_info['status'] == 'Fail':
+            raise AssertionError(f"[{case_info['case_id']}] {case_info['case_name']} 失败: {case_info['findings']}")
+        
         return case_info
 
     def get_test_results(self):

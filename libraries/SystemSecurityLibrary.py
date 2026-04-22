@@ -134,6 +134,10 @@ class SystemSecurityLibrary:
             self.summary['error'] += 1
         
         self.test_results.append(case_info)
+        
+        if case_info['status'] == 'Fail':
+            raise AssertionError(f"[{case_info['case_id']}] {case_info['case_name']} 失败: {case_info['findings']}")
+        
         return case_info
 
     def check_windows_firewall_configuration(self):
@@ -181,6 +185,10 @@ class SystemSecurityLibrary:
             self.summary['error'] += 1
         
         self.test_results.append(case_info)
+        
+        if case_info['status'] == 'Fail':
+            raise AssertionError(f"[{case_info['case_id']}] {case_info['case_name']} 失败: {case_info['findings']}")
+        
         return case_info
 
     def check_automatic_update_configuration(self):
@@ -231,6 +239,10 @@ class SystemSecurityLibrary:
             self.summary['error'] += 1
         
         self.test_results.append(case_info)
+        
+        if case_info['status'] == 'Fail':
+            raise AssertionError(f"[{case_info['case_id']}] {case_info['case_name']} 失败: {case_info['findings']}")
+        
         return case_info
 
     def check_virtualization_based_security(self):
@@ -283,6 +295,10 @@ class SystemSecurityLibrary:
             self.summary['error'] += 1
         
         self.test_results.append(case_info)
+        
+        if case_info['status'] == 'Fail':
+            raise AssertionError(f"[{case_info['case_id']}] {case_info['case_name']} 失败: {case_info['findings']}")
+        
         return case_info
 
     def get_test_results(self):

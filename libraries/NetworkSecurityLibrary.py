@@ -91,6 +91,10 @@ class NetworkSecurityLibrary:
             self.summary['error'] += 1
         
         self.test_results.append(case_info)
+        
+        if case_info['status'] == 'Fail':
+            raise AssertionError(f"[{case_info['case_id']}] {case_info['case_name']} 失败: {case_info['findings']}")
+        
         return case_info
 
     def check_smb_file_share_security(self):
@@ -154,6 +158,10 @@ class NetworkSecurityLibrary:
             self.summary['error'] += 1
         
         self.test_results.append(case_info)
+        
+        if case_info['status'] == 'Fail':
+            raise AssertionError(f"[{case_info['case_id']}] {case_info['case_name']} 失败: {case_info['findings']}")
+        
         return case_info
 
     def check_network_connection_security(self):
@@ -193,8 +201,12 @@ class NetworkSecurityLibrary:
             
             case_info['details'].append('DNS设置已检查')
             
-            case_info['status'] = 'Pass'
-            self.summary['passed'] += 1
+            passed = True
+            case_info['status'] = 'Pass' if passed else 'Fail'
+            if passed:
+                self.summary['passed'] += 1
+            else:
+                self.summary['failed'] += 1
             
         except Exception as e:
             case_info['status'] = 'Error'
@@ -202,6 +214,10 @@ class NetworkSecurityLibrary:
             self.summary['error'] += 1
         
         self.test_results.append(case_info)
+        
+        if case_info['status'] == 'Fail':
+            raise AssertionError(f"[{case_info['case_id']}] {case_info['case_name']} 失败: {case_info['findings']}")
+        
         return case_info
 
     def get_test_results(self):
